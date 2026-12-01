@@ -128,14 +128,21 @@ def provenance(settings):
     }
 
 
+def runs_dir():
+    owner = os.environ.get("MARIGOLD_RUN_OWNER", "")
+    if owner and (not owner.isidentifier() or owner.startswith("_")):
+        raise ValueError("MARIGOLD_RUN_OWNER must be a simple user name")
+    return ROOT / "results/runs" / owner
+
+
 def new_run(kind, settings):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
-    path = ROOT / "results/runs" / f"{kind}_{stamp}"
+    path = runs_dir() / f"{kind}_{stamp}"
     path.mkdir(parents=True, exist_ok=False)
     write_json(path / "run.json", provenance(settings))
     write_json(path / "environment.json", runtime_environment())
-    for source in sorted((ROOT / "ours").glob("*.py")):
-        target = path / "source/ours" / source.name
+    for source in sorted((ROOT / "ours").rglob("*.py")):
+        target = path / "source" / source.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
     shutil.copyfile(CONFIG, path / "experiment.json")

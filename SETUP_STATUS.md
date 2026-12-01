@@ -11,13 +11,13 @@
 | 환경·GPU 기록 | 완료 | `env.txt`, `manifests/environment.json`, `logs/gpu_host.csv` |
 | 코드 근거 평가 프로토콜 | 완료 | `protocol.md`, 파일 경로·줄 번호 포함 |
 | 공식 split 수·고유 경로 검증 | 완료 | DIODE 771 / ETH3D 454 / KITTI 697 / NYUv2 654 / ScanNet 800 |
-| 데이터·가중치 준비 | 미실행 | 기본 셋업 범위. 데이터 접근 보류 목록 및 다운로드 계획 준비 |
-| 실제 데이터 개수 검증 | 미완료 | 현재 준비 수는 전부 0, `manifests/data_audit.json` |
-| 공식 baseline | 미실행 | 모델·데이터 미준비, GPU 공유 작업 사용 중 |
-| encode/predict/evaluate 및 실행 도구 | 구현 완료, 실제 모델 검증 대기 | `ours/` |
+| 데이터·가중치 준비 | NYUv2 및 모델 완료 | 고정 revision 모델의 크기·LFS SHA-256 검증, NYUv2 654장 확인. `logs/hwjeong/`에 전송 로그 보존 |
+| 실제 데이터 개수 검증 | NYUv2 완료 | 654/654장, 필수 1,962개 파일 검증. 다른 데이터셋 미준비. `manifests/data_audit.json` |
+| 공식 baseline | NYUv2 완료 | 654장, AbsRel 0.03589011 / δ1 0.98002935. `baseline_20261201T135926.614811Z` |
+| encode/predict/evaluate 및 실행 도구 | 단일 이미지 실제 모델 검증 통과 | `ours/hwjeong/first_run.md`, 공식 graph와 비트 단위 일치 |
 | CPU 검증 | 통과 | 아래 8개 테스트 및 공식 CLI와 합성 데이터 결과 비교 |
-| 실제 GPU baseline parity | 미실행 | 이 단계 통과 전 variability 실행 차단 |
-| 실제 모델 랜덤성 검사 | 미실행 | `randomness_check.md` |
+| 실제 GPU baseline parity | 실행 중 | `parity_20261201T140850.541690Z`. 이 단계 통과 전 variability 실행 차단 |
+| 실제 모델 랜덤성 검사 | NYUv2 1장 통과 | 같은 seed 동일, 다른 sample seed 다름, 다른 mean seed 동일. `randomness_check.md` |
 | 실제 변동성 측정·temperature sweep | 미실행 | `variability_report.md`, 값 없는 CSV |
 | 논문 값 및 수치 차이 조사 | 미실행 | 사람 입력 전용 `results/paper_reference.csv`는 비워둠 |
 
@@ -67,8 +67,8 @@ CPU import 중 bitsandbytes가 optional CPU 4-bit kernel package `kernels` 부�
 ## 사람이 이어서 결정할 사항
 
 - 데이터 접근: ScanNet 약관/승인 및 KITTI 미러 이용 조건 확인. 도구가 대신 동의하거나 로그인하지 않습니다.
-- GPU: 공유 서버에서 사용할 장치와 실행 시간 확보.
+- GPU: GPU 0 사용은 승인됨. 개인 실행 경로와 단계별 명령은 `ours/hwjeong/README.md` 참고.
 - 논문: 비교할 표와 단위를 확인해 `paper_reference.csv`에 직접 입력.
 - 실측 후: 변동성이 연구를 진행할 만큼 큰지, 어떤 정확도/비용 차이를 실질적 개선으로 볼지 결정.
 
-실제 실험이 아직 없어 baseline parity, 성능 개선, GPU 메모리 충분 여부, 모든 이미지에 대한 결정성을 주장할 수 없습니다.
+GPU 0의 단일 이미지 파이프라인은 완료했습니다. 전체 baseline parity, 데이터셋 수준 성능 개선, 모든 이미지의 결정성은 아직 검증되지 않았습니다. 현재 실행 상태는 `logs/hwjeong/job_status.txt`, 첫 실측 기록은 `ours/hwjeong/first_run.md`를 확인합니다.

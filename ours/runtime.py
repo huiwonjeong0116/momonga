@@ -26,6 +26,7 @@ from .common import (
     read_config,
     require_data,
     runtime_environment,
+    runs_dir,
     sha256,
     split_rows,
     write_csv,
@@ -439,9 +440,7 @@ def run_parity(baseline_run):
 def require_parity(datasets):
     current = provenance({})
     current_env = runtime_environment()
-    for path in sorted(
-        (ROOT / "results/runs").glob("parity_*/status.json"), reverse=True
-    ):
+    for path in sorted(runs_dir().glob("parity_*/status.json"), reverse=True):
         status = json.loads(path.read_text())
         if not status.get("passed"):
             continue
