@@ -1,0 +1,3 @@
+[submodule "upstream/marigold-v2"]
+	path = upstream/marigold-v2
+	url = https://github.com/huawei-bayerlab/marigold-v2.git

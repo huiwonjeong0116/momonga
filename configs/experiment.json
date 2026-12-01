@@ -1,0 +1,17 @@
+{
+  "upstream_commit": "9926d93b0780de5f64bee20895b25a56a98ffbf8",
+  "checkpoint": "depth/Log-stage2",
+  "baseline_seed": 2025,
+  "datasets": ["diode", "eth3d", "kitti", "nyuv2", "scannet"],
+  "selection_method": "sha256(dataset:index:rgb_relative_path), ascending",
+  "selection_salt": "marigold-v2-variability-v1",
+  "n_images": 50,
+  "temperature_n_images": 20,
+  "seeds": [2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034],
+  "temperatures": [0, 0.5, 1, 2, 4],
+  "std_ddof": 0,
+  "alignment": "ppd_ransac_log",
+  "alignment_seed": 42,
+  "ensemble": "arithmetic_mean_of_raw_log_predictions_then_one_official_alignment",
+  "absrel_investigation_threshold": 0.005
+}

@@ -1,0 +1,6 @@
+dataset,n_images,paper_absrel,baseline_absrel,absrel_difference,paper_delta1,baseline_delta1,delta1_difference,investigate,status,reason,seed,upstream_commit,run_id
+diode,,,,,,,,,미실행,실제 모델·데이터 미준비; 기본 셋업 범위,2025,9926d93b0780de5f64bee20895b25a56a98ffbf8,
+eth3d,,,,,,,,,미실행,실제 모델·데이터 미준비; 기본 셋업 범위,2025,9926d93b0780de5f64bee20895b25a56a98ffbf8,
+kitti,,,,,,,,,미실행,실제 모델·데이터 미준비; 기본 셋업 범위,2025,9926d93b0780de5f64bee20895b25a56a98ffbf8,
+nyuv2,,,,,,,,,미실행,실제 모델·데이터 미준비; 기본 셋업 범위,2025,9926d93b0780de5f64bee20895b25a56a98ffbf8,
+scannet,,,,,,,,,미실행,실제 모델·데이터 미준비; 기본 셋업 범위,2025,9926d93b0780de5f64bee20895b25a56a98ffbf8,

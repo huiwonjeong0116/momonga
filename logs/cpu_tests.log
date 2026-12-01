@@ -1,0 +1,14 @@
+Failed to load CPU gemm_4bit_forward from kernels-community: No module named 'kernels'. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+test_committed_splits_and_selection (test_core.CoreTests) ... ok
+test_masked_variability_statistics (test_core.CoreTests) ... ok
+test_mean_and_temperature (test_core.CoreTests) ... ok
+test_partial_baseline_is_rejected (test_core.CoreTests) ... ok
+test_sampling_official_equivalence_and_rng_restoration (test_core.CoreTests) ... ok
+test_sample_t1_matches_original_encoder_bitwise (test_encoder.EncoderTests) ... ok
+test_eth3d_resolution_and_empty_mask (test_official_eval.OfficialEvaluationTests) ... ok
+test_nyuv2_and_diode_match_official_cli (test_official_eval.OfficialEvaluationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.087s
+
+OK

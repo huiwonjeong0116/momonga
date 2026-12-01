@@ -1,0 +1,6 @@
+dataset,index,rgb,temperature,n_seeds,valid_pixels,pixel_std_mean_m,pixel_std_p95_m,pixel_std_top5_mean_m,absrel_seed_mean,absrel_seed_std,absrel_seed_range,delta1_seed_mean,delta1_seed_std,single_absrel,single_delta1,mean_absrel,mean_delta1,ensemble_absrel,ensemble_delta1,posterior_std_mean,posterior_std_max,status,reason,run_id
+diode,,,,,,,,,,,,,,,,,,,,,,미실행,베이스라인 및 실제 GPU parity 미검증,
+eth3d,,,,,,,,,,,,,,,,,,,,,,미실행,베이스라인 및 실제 GPU parity 미검증,
+kitti,,,,,,,,,,,,,,,,,,,,,,미실행,베이스라인 및 실제 GPU parity 미검증,
+nyuv2,,,,,,,,,,,,,,,,,,,,,,미실행,베이스라인 및 실제 GPU parity 미검증,
+scannet,,,,,,,,,,,,,,,,,,,,,,미실행,베이스라인 및 실제 GPU parity 미검증,

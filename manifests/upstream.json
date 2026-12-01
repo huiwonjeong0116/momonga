@@ -1,0 +1,12 @@
+{
+  "url": "https://github.com/huawei-bayerlab/marigold-v2",
+  "commit": "9926d93b0780de5f64bee20895b25a56a98ffbf8",
+  "tracked_files_modified": false,
+  "split_sha256": {
+    "diode": "657e430e9e75530c91a9fa4f355234a71a5a0f1060381f0966feabc3643178ce",
+    "eth3d": "39cf9f48bd524e51b1feda6092f84ed03b78eeaaf507c4068ab8130987e42971",
+    "kitti": "8d0499af9ab4c0d1cd7944d572b0e0e4412feab1e73f4003038426fde699b53a",
+    "nyuv2": "d9a47a1568b7d70a737a4bc75a49e66827b8e354219e9eee332676dbaee34a69",
+    "scannet": "066c76d6d8f93d6d7bed812e9c3bb0c375f08e7ff76569e13ce9c000dd74ead5"
+  }
+}
