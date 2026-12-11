@@ -23,6 +23,10 @@ Change = (method / reference − 1), paired bootstrap 95% CI. Reference = offici
 | `11_타일_고해상도_효과x` | 7~29% 나빠짐 |
 | `12_토큰_병합_효과x` | 항상 더 나쁨 |
 | `13_후처리_효과x` | 확실한 개선 없음 |
+| `14_위치_인코딩_늘리기_채택_후보` | 640 입력 그대로 위치만 130%: NYU 3.61% 감소, 시간 101%. 계획 목표 달성 |
+| `15_어텐션_온도_효과x` | NYU, DIODE 모두 유의한 차이 없음 |
+| `16_1단계_체크포인트_섞기_일부에서_이득` | 2단계 + 1단계, 각각 반전(4번): NYU 10.88% 감소(가장 정확), DIODE 개선 없음 |
+| `17_더_빠른_구현_채택_후보` | 768 입력 시간 90% → 61~62%, 정확도 그대로. NYU 새 채택안 |
 | `99_최종_표` | 평가용 최종 표 |
 
 재현 준비:
@@ -40,9 +44,13 @@ Change = (method / reference − 1), paired bootstrap 95% CI. Reference = offici
 | NYU test 654 | 768 input | −4.89% [−5.92, −3.90] | −3.6% | 1.26x |
 | NYU test 654 | **768 input + flip TTA** | **−7.78% [−8.94, −6.67]** | **−5.8%** | 2.55x (NF4) |
 | NYU test 654 | 768 + 896, each + flip | −9.17% [−10.34, −8.04] | −5.8% | ≈6x |
+| NYU test 654 | **768 input + faster implementation** (folder 17) | **−4.87% [−5.85, −3.90]** | — | **0.62x** (0.61x in the A/B) |
+| NYU test 654 | 640 input, RoPE positions x1.3 (folder 14) | −3.61% [−4.83, −2.42] | — | 1.01x; 0.46x with the faster implementation |
+| NYU test 654 | Stage 2 + Stage 1 checkpoints, each + flip (folder 16) | −10.88% [−12.19, −9.63] | — | ≈5.1x (estimate) |
 | DIODE 671 (all) | native + flip TTA | −0.46% [−2.5, +1.7] | −0.2% | — |
 | DIODE 281 indoor | native + flip TTA | −5.2% [−7.9, −2.5] | −1.8% | — |
 | DIODE 390 outdoor | native + flip TTA | +0.9% [−1.6, +3.4] | −0.1% | — |
+| DIODE 671 (all) | Stage 2 + Stage 1, each + flip (folder 16) | −2.4% [−5.8, +1.0] | — | — |
 
 - Flip TTA = mean of the prediction and the prediction of the flipped input (flipped back,
   least-squares affine aligned).
@@ -50,7 +58,10 @@ Change = (method / reference − 1), paired bootstrap 95% CI. Reference = offici
 - Time: interleaved A/B, 50 NYU test images, shared GPU. Batching the two views gives no
   speed-up under NF4 (2.56x). Pre-dequantized NF4 + torch.compile: about 1.9x
   (estimate across two processes, not a direct A/B).
-- The plan target (≥2% better at ≤5% more time) is not met by any method.
+- The plan target (≥2% better at ≤5% more time) is met on NYU by 768 input + faster implementation
+  (−4.87%, 0.61–0.62x) and by 640 input with RoPE positions x1.3 (−3.61%, 1.01x). Not on DIODE.
+- Faster implementation = pre-dequantized NF4 + torch.compile + 2D VAE convolutions + cached timestep
+  modulation + LoRA merged into the weights (folder 17).
 
 ## Why flip TTA fails outdoors (`outdoor_analysis.py`, `flip_gate.py`)
 
@@ -103,11 +114,18 @@ NYU test 654 and DIODE val minus dev (671). Chosen rule: input long side = max(n
 | NYU white frame (fill / crop), input resize kernel (bicubic / bilinear) | n.s. | dropped |
 | DIODE timestep 0.45–0.55 | n.s. (0.475: −1.5%) | dropped |
 | Flip + padding-16 view (+ width-112% view), 3–4 passes | vs flip TTA: NYU −0.6% / −0.9% (n.s.), DIODE −1.1% (n.s.) / −1.5% [−3.0, −0.0] | test (`best_table2.py`): flip + pad16 vs flip TTA NYU −0.24% (n.s.), DIODE −1.9% (n.s.); not better than flip TTA |
+| RoPE positions x1.1–1.5 on the 640 input, low-frequency-only, text offset (`explore7.py`) | NYU selection: x1.3 −5.4%; test −3.6% at 1.01x. DIODE (shrinking 1024): n.s. | adopted candidate (folder 14) |
+| Attention temperature sqrt(log_T N) (Jin et al. 2023) (`explore7.py`) | n.s. on NYU and DIODE | dropped |
+| Stage-1 checkpoint: output ensembles, weight interpolation / extrapolation (`explore8.py`) | 4 passes: NYU test −10.88% (−3.37% vs flip TTA); DIODE n.s.; weight mixing +6% to +126% | NYU only (folder 16) |
+| 2D VAE convs, cached modulation, merged LoRA (`latency_ab4.py`, `fast_eval.py`) | 0.90x → 0.61x at the same accuracy | adopted (folder 17) |
 
 ## Code
 
 | File | Purpose |
 |---|---|
+| `explore7.py` | RoPE position rescaling, text-position offset, attention temperature (folders 14, 15) |
+| `explore8.py`, `stage_table.py`, `best_table3.py` | Stage-1 checkpoint: weight swap / interpolation, selection and test tables (folder 16) |
+| `latency_ab4.py`, `fast_eval.py` | 2D VAE, cached modulation, merged LoRA: timing and NYU test accuracy (folder 17; `latency_ab2.py`, `latency_ab3.py` = earlier versions that crashed before timing) |
 | `screen.py` | first screening (resolution, VAE/DiT precision, channels, ToMe) |
 | `explore2.py` | timestep, prompt context, flip, tiles (`explore.py` = crashed original) |
 | `explore3.py` | explore2 + shift TTA |

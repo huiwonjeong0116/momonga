@@ -32,3 +32,7 @@ GPU=0 bash "ours/mskim/99_최종_표/run.sh"
 ## 주의
 
 `flip_gate.py`, `best_table.py`, `best_table2.py`는 aga01의 실행 폴더 이름과 경로(`/home/shared/marigold-v2-baseline/results/runs/mskim/...`)가 코드에 적혀 있습니다. aga01에서는 그대로 실행됩니다. 다른 곳에서는 파일 위쪽의 실행 폴더 이름을 자신의 것으로 바꾼 복사본이 필요합니다.
+
+## 12월 11일 추가 실험
+
+새 실험의 평가용 표는 각 폴더에 있습니다. 1단계 체크포인트 섞기: `16_1단계_체크포인트_섞기_일부에서_이득` (`best_table3.py`). 더 빠른 구현과 위치 130%의 시간·정확도: `17_더_빠른_구현_채택_후보` (`fast_eval.py`), `14_위치_인코딩_늘리기_채택_후보`.
