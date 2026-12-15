@@ -1,0 +1,99 @@
+{
+  "stats": {
+    "anchor": {
+      "points": 29,
+      "max_abs_diff": 1.8829382497642655e-13
+    },
+    "Q1/nyuv2": {
+      "n": 21,
+      "spearman": 0.9844155844155844,
+      "median_abs_diff": 0.3626432894239806,
+      "n_sig": 20,
+      "sign_ok": 20
+    },
+    "Q1w03/nyuv2": {
+      "n": 21,
+      "spearman": 0.9701298701298702,
+      "median_abs_diff": 0.3024877491559441,
+      "n_sig": 20,
+      "sign_ok": 20
+    },
+    "Q1/diode_indoor": {
+      "n": 16,
+      "spearman": 0.926362297496318,
+      "median_abs_diff": 0.6659821382698885,
+      "n_sig": 2,
+      "sign_ok": 2
+    },
+    "Q1w03/diode_indoor": {
+      "n": 16,
+      "spearman": 0.8851251840942561,
+      "median_abs_diff": 0.627627182472662,
+      "n_sig": 5,
+      "sign_ok": 5
+    },
+    "Q1/diode_outdoor": {
+      "n": 16,
+      "spearman": 0.9675994108983799,
+      "median_abs_diff": 0.9176271348345588,
+      "n_sig": 8,
+      "sign_ok": 8
+    },
+    "Q1w03/diode_outdoor": {
+      "n": 16,
+      "spearman": 0.9381443298969072,
+      "median_abs_diff": 0.7288133803325048,
+      "n_sig": 11,
+      "sign_ok": 11
+    },
+    "Q1/all": {
+      "n": 53,
+      "spearman": 0.9386339811305541,
+      "median_abs_diff": 0.46933565505187236,
+      "n_sig": 30,
+      "sign_ok": 30
+    },
+    "Q1w03/all": {
+      "n": 53,
+      "spearman": 0.8995242319167809,
+      "median_abs_diff": 0.4769881731144898,
+      "n_sig": 36,
+      "sign_ok": 36
+    },
+    "Q2": {
+      "n": 33,
+      "measured_better": 23,
+      "slope": 1.153135838258061
+    },
+    "Q3/nyuv2": {
+      "n": 20,
+      "q_inside": 16,
+      "rho_inside": 20,
+      "measured_inside": 18
+    },
+    "Q3/diode_indoor": {
+      "n": 16,
+      "q_inside": 16,
+      "rho_inside": 15,
+      "measured_inside": 15
+    },
+    "Q3/diode_outdoor": {
+      "n": 16,
+      "q_inside": 16,
+      "rho_inside": 16,
+      "measured_inside": 16
+    },
+    "Q4/smallest_n_reaching_0.8": {
+      "nyuv2": 50,
+      "diode_indoor": 200,
+      "diode_outdoor": 200
+    }
+  },
+  "verdict": {
+    "anchor": true,
+    "Q1": true,
+    "Q2": false,
+    "Q3": true,
+    "Q4": false
+  }
+}

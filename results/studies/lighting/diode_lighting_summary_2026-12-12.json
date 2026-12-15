@@ -1,0 +1,117 @@
+{
+  "review_date_kst": "2026-12-12",
+  "reviewer": "Codex visual screening; not human consensus or official annotation",
+  "repo_commit": "3860615e1883e5dad562f179b0396e9c130d9a91",
+  "source_hashes": {
+    "upstream/marigold-v2/evaluation/data_split/diode_depth/diode_val_all_filename_list.txt": "657e430e9e75530c91a9fa4f355234a71a5a0f1060381f0966feabc3643178ce",
+    "ours/mskim/splits/diode_dev100.txt": "9cc614ef43e32f813d14c2027661b1e65042f8b6f47a086d4b8438ffbe793692",
+    "ours/mskim/splits/diode_rest671.txt": "db2ded4ebf71212ff9514f0912f8cf903a5e58864b857ebe6b8f5412f4d5a997",
+    "results/diode_lighting_labels_2026-12-12.json": "6023bb00bb5ed3ed87330986f602039e52f24c2e6f78a862169bb012f6968872"
+  },
+  "seed": null,
+  "seed_reason": "Deterministic enumeration; no inference or random selection",
+  "model_inference": false,
+  "gpu_used": false,
+  "screening_images": 771,
+  "enlarged_images": 100,
+  "original_images": [
+    47,
+    151,
+    330,
+    377,
+    732,
+    759
+  ],
+  "summaries": [
+    {
+      "split": "all771",
+      "domain": "all",
+      "n": 771,
+      "flare_clear": 31,
+      "backlight_clear": 21,
+      "both_clear": 5,
+      "union_clear": 47,
+      "possible_only": 45
+    },
+    {
+      "split": "all771",
+      "domain": "indoor",
+      "n": 325,
+      "flare_clear": 13,
+      "backlight_clear": 5,
+      "both_clear": 0,
+      "union_clear": 18,
+      "possible_only": 11
+    },
+    {
+      "split": "all771",
+      "domain": "outdoor",
+      "n": 446,
+      "flare_clear": 18,
+      "backlight_clear": 16,
+      "both_clear": 5,
+      "union_clear": 29,
+      "possible_only": 34
+    },
+    {
+      "split": "rest671",
+      "domain": "all",
+      "n": 671,
+      "flare_clear": 28,
+      "backlight_clear": 19,
+      "both_clear": 5,
+      "union_clear": 42,
+      "possible_only": 41
+    },
+    {
+      "split": "rest671",
+      "domain": "indoor",
+      "n": 281,
+      "flare_clear": 11,
+      "backlight_clear": 4,
+      "both_clear": 0,
+      "union_clear": 15,
+      "possible_only": 9
+    },
+    {
+      "split": "rest671",
+      "domain": "outdoor",
+      "n": 390,
+      "flare_clear": 17,
+      "backlight_clear": 15,
+      "both_clear": 5,
+      "union_clear": 27,
+      "possible_only": 32
+    },
+    {
+      "split": "dev100",
+      "domain": "all",
+      "n": 100,
+      "flare_clear": 3,
+      "backlight_clear": 2,
+      "both_clear": 0,
+      "union_clear": 5,
+      "possible_only": 4
+    },
+    {
+      "split": "dev100",
+      "domain": "indoor",
+      "n": 44,
+      "flare_clear": 2,
+      "backlight_clear": 1,
+      "both_clear": 0,
+      "union_clear": 3,
+      "possible_only": 2
+    },
+    {
+      "split": "dev100",
+      "domain": "outdoor",
+      "n": 56,
+      "flare_clear": 1,
+      "backlight_clear": 1,
+      "both_clear": 0,
+      "union_clear": 2,
+      "possible_only": 2
+    }
+  ]
+}

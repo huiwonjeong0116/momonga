@@ -5,10 +5,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from ours.common import SPLITS, select_indices, split_rows
-from ours.experiments import spatial_statistics
-from ours.runtime import read_official_metrics
-from ours.sampling import sample_posterior, seeded
+from methods.common import SPLITS, select_indices, split_rows
+from methods.experiments import spatial_statistics
+from methods.runtime import read_official_metrics
+from methods.sampling import sample_posterior, seeded
 
 
 class Posterior:

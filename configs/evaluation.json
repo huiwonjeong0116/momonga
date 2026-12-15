@@ -1,0 +1,7 @@
+{
+  "datasets": ["nyuv2", "diode"],
+  "per_image": "data/test/per_image.csv",
+  "repeats": 3,
+  "latency_bootstrap_seed": 0,
+  "latency_bootstrap_draws": 5000
+}

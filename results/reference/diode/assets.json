@@ -1,0 +1,125 @@
+{
+  "root": "{PROJECT_ROOT}/assets",
+  "files": [
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/vae/config.json",
+      "bytes": 730,
+      "mtime_ns": 1796130776714953131,
+      "sha256": "c448160dba5ce79c965cb075ee02e18d1c42eb6424f787e5869790d577b56a65"
+    },
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/vae/diffusion_pytorch_model.safetensors",
+      "bytes": 253806966,
+      "mtime_ns": 1796131122839956532,
+      "sha256": "0c8bc8b758c649abef9ea407b95408389a3b2f610d0d10fcb054fe171d0a8344"
+    },
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/transformer/config.json",
+      "bytes": 339,
+      "mtime_ns": 1796130776582951994,
+      "sha256": "247c94f9b923a7d6b6035ca76d27b556bd0efd1a8c7672f31f037644fcce340e"
+    },
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/transformer/diffusion_pytorch_model-00001-of-00005.safetensors",
+      "bytes": 9973578592,
+      "mtime_ns": 1796132722668059897,
+      "sha256": "784a8efc4dcea09ba20b534bbe9e5fae3367d929525031a4bd26c5ddb7eb18e5"
+    },
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/transformer/diffusion_pytorch_model-00002-of-00005.safetensors",
+      "bytes": 9987326072,
+      "mtime_ns": 1796133477001809105,
+      "sha256": "86ce21e5e3bdecfbeaa31aa587c03d0d1af6ab05d79c127149e8217f81e0247f"
+    },
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/transformer/diffusion_pytorch_model-00003-of-00005.safetensors",
+      "bytes": 9987307440,
+      "mtime_ns": 1796132717585014078,
+      "sha256": "c6a046daa991f3b32c3ae39ff95e6e7220455265fcbbb643e9f556bea8641d02"
+    },
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/transformer/diffusion_pytorch_model-00004-of-00005.safetensors",
+      "bytes": 9930685712,
+      "mtime_ns": 1796132554948568318,
+      "sha256": "c28bf871d5db0a6397843eca3987e58ba2c3013d287d5d4a1271d68e158ce7e8"
+    },
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/transformer/diffusion_pytorch_model-00005-of-00005.safetensors",
+      "bytes": 982130472,
+      "mtime_ns": 1796131281905347485,
+      "sha256": "dd2844e5cafb03b16bed9556aa29c15396a787e17c38a0eda7f5a1281497c76a"
+    },
+    {
+      "path": "checkpoints/Qwen-Image-Edit-2509/transformer/diffusion_pytorch_model.safetensors.index.json",
+      "bytes": 198887,
+      "mtime_ns": 1796130776478951099,
+      "sha256": "034f003b74493730e1c595b2e23232e99d9e28bcef3b4c10c56d1b53eee4b435"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/depth/Log-stage2/trainables.safetensors",
+      "bytes": 1853909694,
+      "mtime_ns": 1796132334468619917,
+      "sha256": "3edec69490ba8e8fdc8d63e130f93cb93f514360d415a22701250b2535056892"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_albedo_rgb_dummy512_prompt_embeds.pt",
+      "bytes": 2575339,
+      "mtime_ns": 1796132012560777251,
+      "sha256": "4a3aafb282ffff7f3b6f20aaa2b58d57f836bbcb5eb58e8ec55904bb45564863"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_albedo_rgb_dummy512_prompt_mask.pt",
+      "bytes": 4893,
+      "mtime_ns": 1796132010405758233,
+      "sha256": "f03b39976cd4d2a60e4262401c84c9fc324368dec3704d0cd00e9d471aa48df0"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_depth_prompt_embeds.pt",
+      "bytes": 2424713,
+      "mtime_ns": 1796132011816770685,
+      "sha256": "538ed17d94a147e6a6367f4e63808eb51a75862ae42c464d5c7be48f9351e65a"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_depth_prompt_mask.pt",
+      "bytes": 4603,
+      "mtime_ns": 1796132010310757394,
+      "sha256": "14f2b5bc8d7ff44b20f9422a4c9117b831bd6dc8cc30679c19ac6cba7abf1aa0"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_depth_realimg512_prompt_embeds.pt",
+      "bytes": 19384278,
+      "mtime_ns": 1796132012525776942,
+      "sha256": "ba752b582571d990c75ad6aac2a2eeb0cf04c2fe01b233b1675028eabf342a6d"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_depth_realimg512_prompt_mask.pt",
+      "bytes": 23624,
+      "mtime_ns": 1796132010489758974,
+      "sha256": "80973a6521f21a5a6faf6402cae185dafef840d91e654efbeb1097914e634798"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_depth_realimg_prompt_embeds.pt",
+      "bytes": 931153857,
+      "mtime_ns": 1796132165648128730,
+      "sha256": "99d48447682cda53872ea2c7d166a35eef9b7a7639e55670471b09adfffc0764"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_depth_realimg_prompt_mask.pt",
+      "bytes": 1041203,
+      "mtime_ns": 1796132011869771153,
+      "sha256": "45c8724539609c7eeba61f1196c0de38599a0dc83c540c7193112a3808eeffe1"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_normals_dummy512_prompt_embeds.pt",
+      "bytes": 2538995,
+      "mtime_ns": 1796132012463776395,
+      "sha256": "411c502723f2aded4265bd9f3f7032bd9f861a317922628d2aaa82424f436217"
+    },
+    {
+      "path": "checkpoints/Marigold-V2/qwen_text_embeddings/qwen_edit_2509_qwen_normals_dummy512_prompt_mask.pt",
+      "bytes": 4329,
+      "mtime_ns": 1796132011140764719,
+      "sha256": "202dcf62ae9963730237226d8df893b0678338ece99a69ef0c9afa894524cd57"
+    }
+  ]
+}

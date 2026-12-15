@@ -1,0 +1,8 @@
+# Preserve byte-identical research inputs and original CSV line endings.
+*.csv -text
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.bundle binary

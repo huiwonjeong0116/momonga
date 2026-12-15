@@ -1,7 +1,0 @@
-{
-  "dataset": "nyuv2",
-  "url": "https://share.phys.ethz.ch/~pf/bingkedata/marigold/evaluation_dataset/nyuv2/nyu_labeled_extracted.tar",
-  "transport": "aria2, 8 connections, same official archive",
-  "sha256": "81b5f25d156af23e8a69772fae01c3b4a6d8cce756a07f9b318e93fb85d19777",
-  "bytes": 1085644800
-}

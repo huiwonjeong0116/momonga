@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from ours.common import UPSTREAM
-from ours.evaluation import evaluate_ppd
+from methods.common import UPSTREAM
+from methods.evaluation import evaluate_ppd
 
 
 class OfficialEvaluationTests(unittest.TestCase):

@@ -1,0 +1,10 @@
+{
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+  "platform": "Linux-6.8.0-110-generic-x86_64-with-glibc2.39",
+  "cuda_visible_devices": "",
+  "torch": "2.10.0+cu128",
+  "cuda_build": "12.8",
+  "cuda_available": false,
+  "cudnn_version": 91002,
+  "gpu_names": []
+}

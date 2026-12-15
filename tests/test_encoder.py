@@ -8,8 +8,8 @@ import torch
 from diffusers.models.autoencoders.vae import DiagonalGaussianDistribution
 from marigoldv2.core.registry import REGISTRY
 
-from ours.adapters import PosteriorEncode
-from ours.sampling import seeded
+from methods.adapters import PosteriorEncode
+from methods.sampling import seeded
 
 
 class SyntheticVAE:
