@@ -1,5 +1,5 @@
 # Preserve byte-identical research inputs and original CSV line endings.
-*.csv -text
+*.csv -text whitespace=cr-at-eol
 *.py text eol=lf
 *.json text eol=lf
 *.yaml text eol=lf

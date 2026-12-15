@@ -1,4 +1,4 @@
-"""저장된 이미지별 점수와 시간으로 최종 결과를 다시 계산합니다."""
+"""Recompute the final results from stored per-image scores and inference times."""
 
 import argparse
 from datetime import datetime, timezone
@@ -14,17 +14,17 @@ def main():
         "--config",
         type=Path,
         default=DEFAULT_CONFIG,
-        help="기본값 configs/evaluation.json",
+        help="Default file is configs/evaluation.json",
     )
     parser.add_argument(
         "--out",
         type=Path,
-        help="비어 있는 출력 경로. 기본값 results/runs/evaluate_<UTC>",
+        help="New or empty directory. Defaults to results/runs/evaluate_<UTC>.",
     )
     args = parser.parse_args()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     out = args.out or ROOT / "results/runs" / f"evaluate_{stamp}"
-    print(f"CPU 재집계 · {out}", flush=True)
+    print(f"CPU evaluation · {out}", flush=True)
     result = evaluate(args.config, out)
     print("\nDataset   Method         AbsRel (%)   δ1 (%)   Time (ms)")
     for dataset, values in result["accuracy"].items():
@@ -38,10 +38,10 @@ def main():
     if result.get("reference_match") is not None:
         if not result["reference_match"]:
             raise SystemExit(
-                f"기준 결과와 차이가 있습니다. {out}의 summary.csv와 eval_results.json을 확인하세요."
+                f"Results differ from the reference. Inspect summary.csv and eval_results.json in {out}."
             )
-        print("\n기준 결과 일치 · 비교표 36행, 평균 시간, 시간 비율과 95% 신뢰구간")
-    print("상세 표", out / "summary.csv")
+        print("\nReference matched for all 36 rows, mean times, time ratios and 95% intervals.")
+    print("Full table", out / "summary.csv")
 
 
 if __name__ == "__main__":

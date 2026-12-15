@@ -1,0 +1,7 @@
+ladder=nyu_train795
+dataset=nyuv2
+split=train
+runs=['sgahn/explore9_nyuv2_train_20261215T053116.285407Z']
+views=['res768', 'res768_flip', 'res896', 'res896_flip', 'res896_c.s1', 'res896_c.s1.f']
+cost={'res768': 0.6207810547273114, 'res768_flip': 0.6239077151161414, 'res896': 0.8412360878385978, 'res896_flip': 0.8392640141038071, 'res896_c.s1': 0.844930947466853, 'res896_c.s1.f': 0.8406287007678136}
+n=795

@@ -206,7 +206,7 @@ def run_variability(datasets, include_temperature=True):
                         "ensemble_delta1": ensemble.metrics["delta1_acc"],
                         "posterior_std_mean": float(posterior_std.mean()),
                         "posterior_std_max": float(posterior_std.max()),
-                        "status": "완료",
+                        "status": "complete",
                         "reason": "",
                         "run_id": run.name,
                     }
@@ -230,15 +230,15 @@ def run_variability(datasets, include_temperature=True):
 
 def variability_report(rows, run):
     lines = [
-        "# 변동성 사전 측정",
+        "# Preliminary variability study",
         "",
-        f"실측 실행: `{run.name}`. 전체 설정과 출처: `results/runs/{run.name}/run.json`.",
+        f"Run `{run.name}`. See `run.json` in this directory for settings and provenance.",
         "",
-        "## 1. seed 변동과 정확도 차이",
+        "## 1. Do changes in the seed affect accuracy?",
         "",
-        "표준편차는 ddof=0, 지표는 이미지별 계산 후 동일 가중 평균. 유의성이나 인과성을 자동으로 단정하지 않는다.",
+        "We use population standard deviations (ddof=0) and weight images equally. These descriptive statistics do not establish significance or causality.",
         "",
-        "| 데이터셋 | 이미지 수 | 픽셀 std 평균(m) | AbsRel seed std 평균 | AbsRel seed 최대-최소 평균 | δ1 seed std 평균 |",
+        "| Dataset | Images | Mean pixel SD (m) | Mean AbsRel SD across seeds | Mean AbsRel range across seeds | Mean δ1 SD across seeds |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for ds in dict.fromkeys(r["dataset"] for r in rows):
@@ -257,11 +257,11 @@ def variability_report(rows, run):
         )
     lines += [
         "",
-        "## 2. 단일 샘플 / posterior mean / 10개 평균",
+        "## 2. Single sample, posterior mean and ten-sample average",
         "",
-        "단일 샘플은 seed=2025로 사전에 고정했다. 10개 평균은 raw log 예측을 평균한 뒤 한 번 정렬한다.",
+        "The single sample uses seed 2025. We average ten raw log-depth predictions before aligning once.",
         "",
-        "| 데이터셋 | 단일 AbsRel / δ1 | mean AbsRel / δ1 | 10개 평균 AbsRel / δ1 | AbsRel 최저 |",
+        "| Dataset | Single AbsRel / δ1 | Posterior mean AbsRel / δ1 | Ten-sample AbsRel / δ1 | Lowest AbsRel |",
         "|---|---:|---:|---:|---|",
     ]
     for ds in dict.fromkeys(r["dataset"] for r in rows):
@@ -283,9 +283,9 @@ def variability_report(rows, run):
         "",
         "## 3. temperature sweep",
         "",
-        "동일한 20장과 동일한 10개 seed로 비교한다. T=1의 50장 전체 평균과 섞지 않는다.",
+        "All temperatures use the same 20 images and ten seeds. The full T=1 result covers 50 images and is reported separately.",
         "",
-        "| 데이터셋 | T | n | 픽셀 std(m) | AbsRel 평균 | δ1 평균 |",
+        "| Dataset | T | Images | Pixel SD (m) | Mean AbsRel | Mean δ1 |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     selected = selection()
@@ -318,7 +318,7 @@ def variability_report(rows, run):
                 )
     lines += [
         "",
-        "미실행 데이터셋은 위 표에 포함하지 않는다. mask·clip·정렬 후의 변동이므로 raw latent 변동과 직접 동일시하지 않는다.",
+        "Only evaluated datasets appear above. Masking, clipping and alignment affect depth variability. Latent variability is measured separately.",
     ]
     (run / "variability_report.md").write_text("\n".join(lines) + "\n")
 
@@ -364,11 +364,11 @@ def run_randomness(datasets):
     write_csv(run / "randomness.csv", results)
     write_json(run / "status.json", {"status": "complete"})
     lines = [
-        "# 랜덤성 확인",
+        "# Randomness checks",
         "",
-        f"실행: `{run.name}`. 각 데이터셋의 고정 선택 첫 이미지 한 장에서 확인.",
+        f"Run `{run.name}`. Each check uses the first selected image in each dataset.",
         "",
-        "| 데이터셋 | 검사 | 비트 단위 동일 | 최대 절대 차이 | 평균 절대 차이 |",
+        "| Dataset | Check | Bitwise equal | Maximum absolute difference | Mean absolute difference |",
         "|---|---|---|---:|---:|",
     ]
     lines += [
@@ -377,7 +377,7 @@ def run_randomness(datasets):
     ]
     lines += [
         "",
-        "mean의 seed 간 일치는 검사한 환경과 입력에서 VAE 샘플링 가설을 지지한다. 모든 GPU/커널의 결정성 증명은 아니다.",
+        "Matching posterior-mean predictions across seeds supports the VAE sampling hypothesis on these inputs. Other devices and kernels may differ.",
     ]
     (run / "randomness_check.md").write_text("\n".join(lines) + "\n")
     return run

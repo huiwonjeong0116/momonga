@@ -1,0 +1,272 @@
+
+## nyu_test: views 1-2 -> 1-4  (n=654)
+cost (s/img): 2 views 1.89, 4 views 4.16
+fixed: AbsRel 1 view 0.03413 | 2 views 0.03309 | 4 views 0.03260  (-1.50%)
+gain per image: mean +0.00050, std 0.00205, positive 63%
+
+Spearman with base error / with gain (single features):
+  d2_u             err +0.22   gain +0.02
+  d2_u_norm        err +0.21   gain +0.01
+  d2_q50           err +0.16   gain -0.01
+  d2_q90           err +0.18   gain +0.01
+  d2_q99           err +0.25   gain +0.03
+  d2_frac05        err +0.17   gain +0.00
+  d2_frac20        err +0.23   gain +0.02
+  d2_corr          err -0.23   gain -0.04
+  d2_center_ratio  err +0.02   gain +0.03
+  p_cv             err -0.08   gain +0.01
+  p_skew           err -0.13   gain +0.01
+  p_range          err -0.02   gain -0.03
+  p_grad           err +0.05   gain +0.01
+  p_grad_q99       err +0.18   gain +0.02
+  p_lr_asym        err -0.09   gain -0.04
+  p_tb             err +0.01   gain +0.00
+  base AbsRel(GT!) err  1.00   gain +0.06  (not usable: needs GT)
+
+selection by score; mean AbsRel at budget f (fraction of images given the extra views):
+  method                       rho(gain)     0.0     0.1     0.2     0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0  avg gain vs random [%]  CI@0.3
+  random (expected)                      0.03309 0.03304 0.03299 0.03294 0.03289 0.03284 0.03280 0.03275 0.03270 0.03265 0.03260
+  oracle (true gain)               +1.00 0.03309 0.03267 0.03249 0.03237 0.03228 0.03223 0.03220 0.03221 0.03225 0.03233 0.03260   +1.53   [-1.94,-1.56]
+  u (mskim rule)                   +0.02 0.03309 0.03302 0.03299 0.03293 0.03288 0.03283 0.03276 0.03272 0.03267 0.03264 0.03260   +0.06   [-0.30,+0.25]
+  ridge (5-fold CV)                -0.09 0.03309 0.03311 0.03307 0.03304 0.03300 0.03296 0.03288 0.03283 0.03279 0.03274 0.03260   -0.27   [+0.08,+0.53]
+  mlp (5-fold CV)                  +0.01 0.03309 0.03302 0.03296 0.03293 0.03290 0.03285 0.03278 0.03276 0.03267 0.03258 0.03260   +0.05   [-0.25,+0.18]
+  gbr (5-fold CV)                  -0.02 0.03309 0.03304 0.03299 0.03296 0.03290 0.03287 0.03281 0.03274 0.03269 0.03266 0.03260   -0.02   [-0.17,+0.27]
+  (avg gain vs random > 0 = better than random; CI@0.3 = method-random in % of AbsRel, <0 is better)
+
+## nyu_test: views 1-2 -> 1-6  (n=654)
+cost (s/img): 2 views 1.89, 6 views 6.03
+fixed: AbsRel 1 view 0.03413 | 2 views 0.03309 | 6 views 0.03172  (-4.14%)
+gain per image: mean +0.00137, std 0.00337, positive 74%
+
+Spearman with base error / with gain (single features):
+  d2_u             err +0.22   gain +0.00
+  d2_u_norm        err +0.21   gain +0.01
+  d2_q50           err +0.16   gain -0.00
+  d2_q90           err +0.18   gain +0.01
+  d2_q99           err +0.25   gain +0.02
+  d2_frac05        err +0.17   gain +0.02
+  d2_frac20        err +0.23   gain +0.00
+  d2_corr          err -0.23   gain -0.01
+  d2_center_ratio  err +0.02   gain +0.05
+  p_cv             err -0.08   gain -0.04
+  p_skew           err -0.13   gain -0.06
+  p_range          err -0.02   gain +0.02
+  p_grad           err +0.05   gain -0.03
+  p_grad_q99       err +0.18   gain -0.03
+  p_lr_asym        err -0.09   gain -0.02
+  p_tb             err +0.01   gain +0.00
+  base AbsRel(GT!) err  1.00   gain +0.15  (not usable: needs GT)
+
+selection by score; mean AbsRel at budget f (fraction of images given the extra views):
+  method                       rho(gain)     0.0     0.1     0.2     0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0  avg gain vs random [%]  CI@0.3
+  random (expected)                      0.03309 0.03296 0.03282 0.03268 0.03254 0.03241 0.03227 0.03213 0.03200 0.03186 0.03172
+  oracle (true gain)               +1.00 0.03309 0.03237 0.03201 0.03176 0.03157 0.03142 0.03132 0.03127 0.03127 0.03135 0.03172   +2.46   [-3.12,-2.50]
+  u (mskim rule)                   +0.00 0.03309 0.03290 0.03279 0.03268 0.03251 0.03242 0.03225 0.03213 0.03199 0.03186 0.03172   +0.04   [-0.46,+0.45]
+  ridge (5-fold CV)                -0.02 0.03309 0.03293 0.03274 0.03261 0.03249 0.03248 0.03235 0.03224 0.03209 0.03196 0.03172   -0.08   [-0.58,+0.18]
+  mlp (5-fold CV)                  -0.01 0.03309 0.03303 0.03287 0.03272 0.03260 0.03244 0.03230 0.03220 0.03204 0.03182 0.03172   -0.12   [-0.21,+0.55]
+  gbr (5-fold CV)                  -0.06 0.03309 0.03297 0.03283 0.03268 0.03260 0.03246 0.03238 0.03226 0.03210 0.03193 0.03172   -0.18   [-0.41,+0.52]
+  (avg gain vs random > 0 = better than random; CI@0.3 = method-random in % of AbsRel, <0 is better)
+
+## diode_rest: views 1-2 -> 1-4  (n=671)
+cost (s/img): 2 views 2.45, 4 views 4.36
+fixed: AbsRel 1 view 0.05280 | 2 views 0.05374 | 4 views 0.05334  (-0.74%)
+gain per image: mean +0.00040, std 0.01064, positive 57%
+
+Spearman with base error / with gain (single features):
+  d2_u             err +0.37   gain -0.04
+  d2_u_norm        err +0.33   gain -0.04
+  d2_q50           err +0.18   gain -0.07
+  d2_q90           err +0.34   gain -0.02
+  d2_q99           err +0.43   gain -0.01
+  d2_frac05        err +0.29   gain -0.03
+  d2_frac20        err +0.48   gain +0.01
+  d2_corr          err -0.42   gain +0.03
+  d2_center_ratio  err +0.16   gain -0.03
+  p_cv             err -0.12   gain -0.04
+  p_skew           err +0.07   gain +0.14
+  p_range          err -0.08   gain -0.03
+  p_grad           err +0.39   gain +0.01
+  p_grad_q99       err +0.42   gain -0.01
+  p_lr_asym        err -0.19   gain -0.04
+  p_tb             err +0.11   gain +0.03
+  base AbsRel(GT!) err  1.00   gain +0.20  (not usable: needs GT)
+
+selection by score; mean AbsRel at budget f (fraction of images given the extra views):
+  method                       rho(gain)     0.0     0.1     0.2     0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0  avg gain vs random [%]  CI@0.3
+  random (expected)                      0.05374 0.05370 0.05366 0.05362 0.05358 0.05354 0.05350 0.05346 0.05342 0.05338 0.05334
+  oracle (true gain)               +1.00 0.05374 0.05250 0.05226 0.05211 0.05202 0.05196 0.05195 0.05198 0.05205 0.05219 0.05334   +2.66   [-3.68,-2.17]
+  u (mskim rule)                   -0.04 0.05374 0.05397 0.05364 0.05370 0.05375 0.05359 0.05354 0.05348 0.05345 0.05338 0.05334   -0.13   [-0.87,+1.06]
+  ridge (5-fold CV)                +0.05 0.05374 0.05378 0.05374 0.05368 0.05356 0.05382 0.05377 0.05362 0.05374 0.05353 0.05334   -0.28   [-0.43,+0.61]
+  mlp (5-fold CV)                  +0.04 0.05374 0.05360 0.05332 0.05327 0.05331 0.05330 0.05327 0.05301 0.05321 0.05325 0.05334   +0.48   [-1.55,+0.08]
+  gbr (5-fold CV)                  +0.02 0.05374 0.05383 0.05381 0.05378 0.05386 0.05383 0.05357 0.05354 0.05346 0.05340 0.05334   -0.25   [-0.34,+0.97]
+  (avg gain vs random > 0 = better than random; CI@0.3 = method-random in % of AbsRel, <0 is better)
+
+## diode_rest: views 1-2 -> 1-6  (n=671)
+cost (s/img): 2 views 2.45, 6 views 6.67
+fixed: AbsRel 1 view 0.05280 | 2 views 0.05374 | 6 views 0.05239  (-2.51%)
+gain per image: mean +0.00135, std 0.01374, positive 67%
+
+Spearman with base error / with gain (single features):
+  d2_u             err +0.37   gain -0.08
+  d2_u_norm        err +0.33   gain -0.09
+  d2_q50           err +0.18   gain -0.09
+  d2_q90           err +0.34   gain -0.08
+  d2_q99           err +0.43   gain -0.07
+  d2_frac05        err +0.29   gain -0.09
+  d2_frac20        err +0.48   gain -0.04
+  d2_corr          err -0.42   gain +0.10
+  d2_center_ratio  err +0.16   gain +0.04
+  p_cv             err -0.12   gain +0.02
+  p_skew           err +0.07   gain +0.09
+  p_range          err -0.08   gain -0.09
+  p_grad           err +0.39   gain -0.07
+  p_grad_q99       err +0.42   gain -0.07
+  p_lr_asym        err -0.19   gain -0.02
+  p_tb             err +0.11   gain +0.05
+  base AbsRel(GT!) err  1.00   gain +0.20  (not usable: needs GT)
+
+selection by score; mean AbsRel at budget f (fraction of images given the extra views):
+  method                       rho(gain)     0.0     0.1     0.2     0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0  avg gain vs random [%]  CI@0.3
+  random (expected)                      0.05374 0.05361 0.05347 0.05334 0.05320 0.05307 0.05293 0.05280 0.05266 0.05253 0.05239
+  oracle (true gain)               +1.00 0.05374 0.05190 0.05139 0.05106 0.05085 0.05072 0.05066 0.05065 0.05071 0.05090 0.05239   +3.87   [-5.38,-3.34]
+  u (mskim rule)                   -0.08 0.05374 0.05401 0.05352 0.05330 0.05353 0.05331 0.05326 0.05304 0.05277 0.05257 0.05239   -0.36   [-1.35,+1.12]
+  ridge (5-fold CV)                +0.08 0.05374 0.05367 0.05342 0.05320 0.05300 0.05292 0.05269 0.05260 0.05254 0.05256 0.05239   +0.20   [-0.99,+0.67]
+  mlp (5-fold CV)                  +0.04 0.05374 0.05363 0.05320 0.05302 0.05288 0.05281 0.05262 0.05247 0.05232 0.05225 0.05239   +0.49   [-1.79,+0.39]
+  gbr (5-fold CV)                  +0.04 0.05374 0.05378 0.05361 0.05358 0.05312 0.05293 0.05294 0.05277 0.05269 0.05248 0.05239   -0.07   [-0.75,+1.33]
+  (avg gain vs random > 0 = better than random; CI@0.3 = method-random in % of AbsRel, <0 is better)
+
+## diode_rest (train: table_nyu_test): views 1-2 -> 1-4  (n=671)
+cost (s/img): 2 views 2.45, 4 views 4.36
+fixed: AbsRel 1 view 0.05280 | 2 views 0.05374 | 4 views 0.05334  (-0.74%)
+gain per image: mean +0.00040, std 0.01064, positive 57%
+
+Spearman with base error / with gain (single features):
+  d2_u             err +0.37   gain -0.04
+  d2_u_norm        err +0.33   gain -0.04
+  d2_q50           err +0.18   gain -0.07
+  d2_q90           err +0.34   gain -0.02
+  d2_q99           err +0.43   gain -0.01
+  d2_frac05        err +0.29   gain -0.03
+  d2_frac20        err +0.48   gain +0.01
+  d2_corr          err -0.42   gain +0.03
+  d2_center_ratio  err +0.16   gain -0.03
+  p_cv             err -0.12   gain -0.04
+  p_skew           err +0.07   gain +0.14
+  p_range          err -0.08   gain -0.03
+  p_grad           err +0.39   gain +0.01
+  p_grad_q99       err +0.42   gain -0.01
+  p_lr_asym        err -0.19   gain -0.04
+  p_tb             err +0.11   gain +0.03
+  base AbsRel(GT!) err  1.00   gain +0.20  (not usable: needs GT)
+
+selection by score; mean AbsRel at budget f (fraction of images given the extra views):
+  method                       rho(gain)     0.0     0.1     0.2     0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0  avg gain vs random [%]  CI@0.3
+  random (expected)                      0.05374 0.05370 0.05366 0.05362 0.05358 0.05354 0.05350 0.05346 0.05342 0.05338 0.05334
+  oracle (true gain)               +1.00 0.05374 0.05250 0.05226 0.05211 0.05202 0.05196 0.05195 0.05198 0.05205 0.05219 0.05334   +2.66   [-3.68,-2.17]
+  u (mskim rule)                   -0.04 0.05374 0.05397 0.05364 0.05370 0.05375 0.05359 0.05354 0.05348 0.05345 0.05338 0.05334   -0.13   [-0.87,+1.06]
+  ridge (trained on other set)     -0.02 0.05374 0.05376 0.05375 0.05356 0.05350 0.05342 0.05341 0.05360 0.05354 0.05314 0.05334   +0.04   [-0.69,+0.46]
+  mlp (trained on other set)       -0.04 0.05374 0.05373 0.05370 0.05370 0.05374 0.05364 0.05363 0.05358 0.05351 0.05358 0.05334   -0.19   [-0.48,+0.71]
+  gbr (trained on other set)       -0.05 0.05374 0.05353 0.05364 0.05359 0.05357 0.05359 0.05365 0.05344 0.05337 0.05336 0.05334   +0.03   [-0.63,+0.55]
+  (avg gain vs random > 0 = better than random; CI@0.3 = method-random in % of AbsRel, <0 is better)
+
+## diode_rest (train: table_nyu_test): views 1-2 -> 1-6  (n=671)
+cost (s/img): 2 views 2.45, 6 views 6.67
+fixed: AbsRel 1 view 0.05280 | 2 views 0.05374 | 6 views 0.05239  (-2.51%)
+gain per image: mean +0.00135, std 0.01374, positive 67%
+
+Spearman with base error / with gain (single features):
+  d2_u             err +0.37   gain -0.08
+  d2_u_norm        err +0.33   gain -0.09
+  d2_q50           err +0.18   gain -0.09
+  d2_q90           err +0.34   gain -0.08
+  d2_q99           err +0.43   gain -0.07
+  d2_frac05        err +0.29   gain -0.09
+  d2_frac20        err +0.48   gain -0.04
+  d2_corr          err -0.42   gain +0.10
+  d2_center_ratio  err +0.16   gain +0.04
+  p_cv             err -0.12   gain +0.02
+  p_skew           err +0.07   gain +0.09
+  p_range          err -0.08   gain -0.09
+  p_grad           err +0.39   gain -0.07
+  p_grad_q99       err +0.42   gain -0.07
+  p_lr_asym        err -0.19   gain -0.02
+  p_tb             err +0.11   gain +0.05
+  base AbsRel(GT!) err  1.00   gain +0.20  (not usable: needs GT)
+
+selection by score; mean AbsRel at budget f (fraction of images given the extra views):
+  method                       rho(gain)     0.0     0.1     0.2     0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0  avg gain vs random [%]  CI@0.3
+  random (expected)                      0.05374 0.05361 0.05347 0.05334 0.05320 0.05307 0.05293 0.05280 0.05266 0.05253 0.05239
+  oracle (true gain)               +1.00 0.05374 0.05190 0.05139 0.05106 0.05085 0.05072 0.05066 0.05065 0.05071 0.05090 0.05239   +3.87   [-5.38,-3.34]
+  u (mskim rule)                   -0.08 0.05374 0.05401 0.05352 0.05330 0.05353 0.05331 0.05326 0.05304 0.05277 0.05257 0.05239   -0.36   [-1.35,+1.12]
+  ridge (trained on other set)     -0.02 0.05374 0.05367 0.05349 0.05333 0.05334 0.05332 0.05312 0.05294 0.05248 0.05234 0.05239   -0.09   [-0.60,+0.79]
+  mlp (trained on other set)       -0.00 0.05374 0.05367 0.05353 0.05335 0.05316 0.05293 0.05317 0.05311 0.05291 0.05292 0.05239   -0.24   [-0.70,+0.78]
+  gbr (trained on other set)       -0.04 0.05374 0.05370 0.05397 0.05339 0.05322 0.05304 0.05286 0.05263 0.05249 0.05257 0.05239   -0.06   [-1.12,+1.33]
+  (avg gain vs random > 0 = better than random; CI@0.3 = method-random in % of AbsRel, <0 is better)
+
+## nyu_test (train: table_diode_rest): views 1-2 -> 1-4  (n=654)
+cost (s/img): 2 views 1.89, 4 views 4.16
+fixed: AbsRel 1 view 0.03413 | 2 views 0.03309 | 4 views 0.03260  (-1.50%)
+gain per image: mean +0.00050, std 0.00205, positive 63%
+
+Spearman with base error / with gain (single features):
+  d2_u             err +0.22   gain +0.02
+  d2_u_norm        err +0.21   gain +0.01
+  d2_q50           err +0.16   gain -0.01
+  d2_q90           err +0.18   gain +0.01
+  d2_q99           err +0.25   gain +0.03
+  d2_frac05        err +0.17   gain +0.00
+  d2_frac20        err +0.23   gain +0.02
+  d2_corr          err -0.23   gain -0.04
+  d2_center_ratio  err +0.02   gain +0.03
+  p_cv             err -0.08   gain +0.01
+  p_skew           err -0.13   gain +0.01
+  p_range          err -0.02   gain -0.03
+  p_grad           err +0.05   gain +0.01
+  p_grad_q99       err +0.18   gain +0.02
+  p_lr_asym        err -0.09   gain -0.04
+  p_tb             err +0.01   gain +0.00
+  base AbsRel(GT!) err  1.00   gain +0.06  (not usable: needs GT)
+
+selection by score; mean AbsRel at budget f (fraction of images given the extra views):
+  method                       rho(gain)     0.0     0.1     0.2     0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0  avg gain vs random [%]  CI@0.3
+  random (expected)                      0.03309 0.03304 0.03299 0.03294 0.03289 0.03284 0.03280 0.03275 0.03270 0.03265 0.03260
+  oracle (true gain)               +1.00 0.03309 0.03267 0.03249 0.03237 0.03228 0.03223 0.03220 0.03221 0.03225 0.03233 0.03260   +1.53   [-1.94,-1.56]
+  u (mskim rule)                   +0.02 0.03309 0.03302 0.03299 0.03293 0.03288 0.03283 0.03276 0.03272 0.03267 0.03264 0.03260   +0.06   [-0.30,+0.25]
+  ridge (trained on other set)     +0.03 0.03309 0.03303 0.03297 0.03292 0.03289 0.03283 0.03279 0.03276 0.03273 0.03266 0.03260   +0.01   [-0.27,+0.14]
+  mlp (trained on other set)       -0.02 0.03309 0.03307 0.03301 0.03298 0.03294 0.03288 0.03283 0.03275 0.03272 0.03264 0.03260   -0.07   [-0.06,+0.29]
+  gbr (trained on other set)       +0.04 0.03309 0.03304 0.03296 0.03295 0.03291 0.03284 0.03281 0.03276 0.03271 0.03269 0.03260   -0.03   [-0.26,+0.27]
+  (avg gain vs random > 0 = better than random; CI@0.3 = method-random in % of AbsRel, <0 is better)
+
+## nyu_test (train: table_diode_rest): views 1-2 -> 1-6  (n=654)
+cost (s/img): 2 views 1.89, 6 views 6.03
+fixed: AbsRel 1 view 0.03413 | 2 views 0.03309 | 6 views 0.03172  (-4.14%)
+gain per image: mean +0.00137, std 0.00337, positive 74%
+
+Spearman with base error / with gain (single features):
+  d2_u             err +0.22   gain +0.00
+  d2_u_norm        err +0.21   gain +0.01
+  d2_q50           err +0.16   gain -0.00
+  d2_q90           err +0.18   gain +0.01
+  d2_q99           err +0.25   gain +0.02
+  d2_frac05        err +0.17   gain +0.02
+  d2_frac20        err +0.23   gain +0.00
+  d2_corr          err -0.23   gain -0.01
+  d2_center_ratio  err +0.02   gain +0.05
+  p_cv             err -0.08   gain -0.04
+  p_skew           err -0.13   gain -0.06
+  p_range          err -0.02   gain +0.02
+  p_grad           err +0.05   gain -0.03
+  p_grad_q99       err +0.18   gain -0.03
+  p_lr_asym        err -0.09   gain -0.02
+  p_tb             err +0.01   gain +0.00
+  base AbsRel(GT!) err  1.00   gain +0.15  (not usable: needs GT)
+
+selection by score; mean AbsRel at budget f (fraction of images given the extra views):
+  method                       rho(gain)     0.0     0.1     0.2     0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0  avg gain vs random [%]  CI@0.3
+  random (expected)                      0.03309 0.03296 0.03282 0.03268 0.03254 0.03241 0.03227 0.03213 0.03200 0.03186 0.03172
+  oracle (true gain)               +1.00 0.03309 0.03237 0.03201 0.03176 0.03157 0.03142 0.03132 0.03127 0.03127 0.03135 0.03172   +2.46   [-3.12,-2.50]
+  u (mskim rule)                   +0.00 0.03309 0.03290 0.03279 0.03268 0.03251 0.03242 0.03225 0.03213 0.03199 0.03186 0.03172   +0.04   [-0.46,+0.45]
+  ridge (trained on other set)     +0.04 0.03309 0.03297 0.03289 0.03271 0.03254 0.03243 0.03230 0.03221 0.03211 0.03190 0.03172   -0.13   [-0.27,+0.51]
+  mlp (trained on other set)       -0.01 0.03309 0.03302 0.03285 0.03275 0.03263 0.03249 0.03237 0.03216 0.03202 0.03187 0.03172   -0.16   [-0.09,+0.59]
+  gbr (trained on other set)       +0.03 0.03309 0.03296 0.03282 0.03269 0.03255 0.03245 0.03229 0.03213 0.03201 0.03189 0.03172   -0.04   [-0.33,+0.32]
+  (avg gain vs random > 0 = better than random; CI@0.3 = method-random in % of AbsRel, <0 is better)

@@ -13,8 +13,8 @@ ARCHIVES = {
     "nyuv2": "nyu_labeled_extracted.tar",
 }
 BLOCKED = {
-    "scannet": "Terms of Use 서명 및 기관 이메일 요청 필요. 다운로드 금지; dataset_access.md 참고.",
-    "kitti": "원 제공처의 다운로드가 로그인을 요구함. 미러 배포 조건 확인 전 다운로드 보류; dataset_access.md 참고.",
+    "scannet": "ScanNet requires signed terms and an institutional email. Downloads are disabled. See docs/dataset_access.md.",
+    "kitti": "The KITTI provider requires login. Downloads are disabled pending a review of mirror terms. See docs/dataset_access.md.",
 }
 
 

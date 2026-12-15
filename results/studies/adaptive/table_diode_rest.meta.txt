@@ -1,0 +1,7 @@
+ladder=diode_rest
+dataset=diode
+split=test
+runs=['explore3_diode_rest_20261205T184221.997649Z', 'explore9_diode_rest_20261211T151709.494162Z']
+views=['res1024', 'res1024_flip', 'res896', 'res896_flip', 'res1024_c.rp87.s1', 'res1024_c.rp87.s1.f']
+cost={'res1024': 1.224783199469055, 'res1024_flip': 1.2202449590866433, 'res896': 0.9583518220734228, 'res896_flip': 0.9546058646440728, 'res1024_c.rp87.s1': 1.1580045852204992, 'res1024_c.rp87.s1.f': 1.1574514274583954}
+n=671

@@ -1,4 +1,4 @@
-"""공식 모델 실행 · 예시 python main.py infer baseline --datasets nyuv2"""
+"""Run the official pipeline, e.g. python main.py infer baseline --datasets nyuv2"""
 
 import argparse
 import json
@@ -13,36 +13,36 @@ def main():
     os.environ.setdefault("DEPTH_ASSETS_DIR", str(assets_dir()))
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("doctor", help="환경과 데이터 준비 상태 확인")
-    sub.add_parser("select", help="고정 이미지 50장과 온도 실험 20장 선택")
-    sub.add_parser("audit-data", help="공식 이미지 목록과 실제 파일 대조")
-    sub.add_parser("index-assets", help="모델 파일 해시 기록")
+    sub.add_parser("doctor", help="Check the environment and available data")
+    sub.add_parser("select", help="Select 50 images and a 20-image subset for temperature sweeps")
+    sub.add_parser("audit-data", help="Check local files against the official image lists")
+    sub.add_parser("index-assets", help="Record checkpoint hashes")
     download = sub.add_parser(
         "download-data",
-        help="데이터 다운로드 계획 확인. 실행하려면 --execute 지정",
+        help="Preview the dataset download. Pass --execute to download.",
     )
     download.add_argument("dataset", choices=list(SPLITS))
     download.add_argument("--execute", action="store_true")
     models = sub.add_parser(
         "download-models",
-        help="공개 모델 다운로드 계획 확인. 실행하려면 --execute 지정",
+        help="Preview public checkpoint downloads. Pass --execute to download.",
     )
     models.add_argument("--execute", action="store_true")
     descriptions = {
-        "baseline": "공식 베이스라인 실행",
-        "randomness": "seed와 인코딩 모드별 예측 비교",
-        "variability": "고정 이미지와 seed로 변동성 측정",
+        "baseline": "Run the official baseline",
+        "randomness": "Compare predictions across seeds and encoding modes",
+        "variability": "Measure variability on fixed images and seeds",
     }
     for name in descriptions:
         cmd = sub.add_parser(name, help=descriptions[name])
         cmd.add_argument(
             "--datasets", nargs="+", choices=list(SPLITS), default=list(SPLITS)
         )
-    parity = sub.add_parser("verify-parity", help="공식 추론과 sample/T=1 인코더 대조")
+    parity = sub.add_parser("verify-parity", help="Compare the official encoder with posterior sampling at T=1")
     parity.add_argument("baseline_run", type=Path)
     collect = sub.add_parser(
         "compare-paper",
-        help="configs/paper_reference.csv에 직접 입력한 논문값과 비교",
+        help="Compare against manually entered values in configs/paper_reference.csv",
     )
     collect.add_argument("baseline_run", type=Path)
     args = parser.parse_args()

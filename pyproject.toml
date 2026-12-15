@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "marigold-v2-baseline-tools"
-version = "0.1.0"
+version = "1.0.0"
 description = "Frozen Marigold V2 baseline and VAE variability experiments"
 requires-python = ">=3.10"
 dependencies = []

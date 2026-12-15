@@ -228,8 +228,8 @@ def collect_baseline(official_run, run, datasets):
                 "delta1_difference": row["delta1_acc"] - d if d is not None else None,
                 "investigate": abs(diff) > 0.005
                 if diff is not None
-                else "논문값 미입력",
-                "status": "완료",
+                else "paper value missing",
+                "status": "complete",
                 "reason": "",
                 "seed": 2025,
                 "upstream_commit": assert_upstream(),
@@ -242,28 +242,28 @@ def collect_baseline(official_run, run, datasets):
     for ds in SPLITS:
         if ds not in selected:
             empty = {k: "" for k in rows[0]}
-            empty.update(dataset=ds, status="미실행", reason="이 실행에 포함되지 않음")
+            empty.update(dataset=ds, status="not run", reason="excluded from this run")
             selected[ds] = empty
     write_csv(Path(run) / "baseline_all_datasets.csv", [selected[ds] for ds in SPLITS])
     flagged = [r for r in rows if r["investigate"] is True]
     if flagged:
         checklist = [
-            "# 재현 차이 조사",
+            "# Investigating a reproduction discrepancy",
             "",
-            "자동 설정 변경 금지. 아래 순서로 실행별 원인을 조사하고 기록한다.",
+            "Record the cause for each run in the order below. Keep the settings fixed.",
             "",
         ]
         for row in flagged:
             checklist += [
-                f"## {row['dataset']}: AbsRel 차이 {row['absrel_difference']:+.8f}",
+                f"## {row['dataset']} · AbsRel difference {row['absrel_difference']:+.8f}",
                 "",
-                "- [ ] 전처리: crop, mask, GT 단위와 split 해시",
-                "- [ ] 해상도: ETH3D 1008×672 추론 → 2048×1360 채점",
-                "- [ ] 정렬: PPD log RANSAC seed 42",
-                "- [ ] 정밀도: bf16 / NF4 및 패키지·GPU 차이",
-                "- [ ] ensemble: 공식 1",
+                "- [ ] Verify crop, mask, ground-truth units and split hashes",
+                "- [ ] Check ETH3D resolution (1008 × 672 for inference and 2048 × 1360 for scoring)",
+                "- [ ] Check PPD log RANSAC alignment with seed 42",
+                "- [ ] Compare bf16, NF4, package versions and GPU",
+                "- [ ] Confirm the official ensemble size of one",
                 "",
-                "원인 판정: 미완료. 실행 로그와 논문 설정을 사람이 대조해야 한다.",
+                "Cause unresolved. Compare the logs with the settings in the paper.",
                 "",
             ]
         (Path(run) / "investigation.md").write_text("\n".join(checklist))

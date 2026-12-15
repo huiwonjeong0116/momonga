@@ -41,6 +41,18 @@ class SanityTests(unittest.TestCase):
                 }:
                     self.assertEqual(record["original_sha256"], record["sha256"])
 
+    def test_adaptive_study(self):
+        from methods.analysis.adaptive.replay import STUDY, correlations, ranks
+        self.assertEqual(ranks([4, 2, 4, 3]).tolist(), [3.5, 1.0, 3.5, 2.0])
+        test = splits()
+        for split, dataset, error, gain in (
+            ("nyu_test", "nyuv2", 0.2228, 0.0152),
+            ("diode_rest", "diode", 0.3674, -0.0408),
+        ):
+            row = correlations(STUDY / f"table_{split}.csv", test[dataset])
+            self.assertEqual(round(row["rho_error"], 4), error)
+            self.assertEqual(round(row["rho_gain4"], 4), gain)
+
     def test_bundle_integrity(self):
         check_bundle()
 
@@ -72,7 +84,7 @@ class SanityTests(unittest.TestCase):
                         )
 
     def test_commands(self):
-        for command in ("evaluate", "check", "setup", "infer", "rescore"):
+        for command in ("evaluate", "check", "setup", "infer", "rescore", "adaptive"):
             with self.subTest(command=command):
                 p = subprocess.run(
                     [sys.executable, "-B", "main.py", command, "--help"],

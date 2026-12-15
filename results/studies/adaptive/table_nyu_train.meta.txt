@@ -1,0 +1,7 @@
+ladder=nyu_train
+dataset=nyuv2
+split=train
+runs=['explore9_nyuv2_train_20261211T140412.689848Z']
+views=['res768', 'res768_flip', 'res896', 'res896_flip', 'res896_c.s1', 'res896_c.s1.f']
+cost={'res768': 0.6220843362901359, 'res768_flip': 0.6218493254599161, 'res896': 0.8348495157039725, 'res896_flip': 0.8069484329991974, 'res896_c.s1': 0.7972814129060134, 'res896_c.s1.f': 0.7771529531478882}
+n=100

@@ -3,10 +3,10 @@
   "reviewer": "Codex visual screening; not human consensus or official annotation",
   "repo_commit": "3860615e1883e5dad562f179b0396e9c130d9a91",
   "source_hashes": {
-    "upstream/marigold-v2/evaluation/data_split/diode_depth/diode_val_all_filename_list.txt": "657e430e9e75530c91a9fa4f355234a71a5a0f1060381f0966feabc3643178ce",
-    "ours/mskim/splits/diode_dev100.txt": "9cc614ef43e32f813d14c2027661b1e65042f8b6f47a086d4b8438ffbe793692",
-    "ours/mskim/splits/diode_rest671.txt": "db2ded4ebf71212ff9514f0912f8cf903a5e58864b857ebe6b8f5412f4d5a997",
-    "results/diode_lighting_labels_2026-12-12.json": "6023bb00bb5ed3ed87330986f602039e52f24c2e6f78a862169bb012f6968872"
+    "results/studies/lighting/diode_lighting_labels_2026-12-12.json": "90d2d6701f3049eaf5521fe16e5f5303ff0a8ecfb16131e815a961481702c612",
+    "data/dev/diode_dev100.txt": "9cc614ef43e32f813d14c2027661b1e65042f8b6f47a086d4b8438ffbe793692",
+    "data/test/diode_rest671.txt": "db2ded4ebf71212ff9514f0912f8cf903a5e58864b857ebe6b8f5412f4d5a997",
+    "third_party/marigold-v2/evaluation/data_split/diode_depth/diode_val_all_filename_list.txt": "657e430e9e75530c91a9fa4f355234a71a5a0f1060381f0966feabc3643178ce"
   },
   "seed": null,
   "seed_reason": "Deterministic enumeration; no inference or random selection",
@@ -113,5 +113,11 @@
       "union_clear": 2,
       "possible_only": 2
     }
-  ]
+  ],
+  "original_source_hashes": {
+    "upstream/marigold-v2/evaluation/data_split/diode_depth/diode_val_all_filename_list.txt": "657e430e9e75530c91a9fa4f355234a71a5a0f1060381f0966feabc3643178ce",
+    "ours/mskim/splits/diode_dev100.txt": "9cc614ef43e32f813d14c2027661b1e65042f8b6f47a086d4b8438ffbe793692",
+    "ours/mskim/splits/diode_rest671.txt": "db2ded4ebf71212ff9514f0912f8cf903a5e58864b857ebe6b8f5412f4d5a997",
+    "results/diode_lighting_labels_2026-12-12.json": "6023bb00bb5ed3ed87330986f602039e52f24c2e6f78a862169bb012f6968872"
+  }
 }

@@ -1,48 +1,54 @@
-# Marigold V2의 추론 비용과 깊이 예측 정확도
+# Marigold V2 · Monocular depth accuracy and inference time
 
-AI50201 · Principles of Deep Learning · 2026년 가을
+AI50201 · Principles of Deep Learning · Fall 2026
 
-한 장의 RGB 이미지에서 깊이를 추정할 때 어떤 두 예측을 합쳐야 추가 계산만큼 오차가 줄어들까? Marigold V2의 VAE 샘플링, 입력 해상도, 좌우 반전, 체크포인트를 비교했다. **NYUv2에서는 두 예측을 합쳤을 때 AbsRel이 7.00% 감소했다. DIODE에서는 같은 접근의 개선을 확인하지 못했다.**
+Does a second prediction justify its cost? On NYUv2, a single accelerated pass reduced AbsRel by **4.75%** at **65.3%** of baseline time. Combining two predictions reduced AbsRel by **7.00%** at **102.2%** of baseline time. On DIODE, both configurations ran faster, but neither improved AbsRel under the official scoring protocol.
 
-## 시작하기
+[Main results](results/README.md) · [Adaptive sampling](results/studies/adaptive/README.md) · [Experiment index](docs/experiments.md) · [Reproduction guide](docs/reproduction.md)
 
-저장소 루트에서 [main.py](main.py)를 실행한다. 최종 표는 저장된 1,325장의 점수와 GPU 시간 기록으로 다시 계산한다. CPU와 NumPy만 필요하다.
+## Quick start
+
+From the directory containing [main.py](main.py), run the following commands with Python 3.10. The first evaluation needs only CPU and NumPy.
 
 ```bash
 python -m pip install -r requirements.txt
+python main.py check
 python main.py evaluate
 ```
 
-화면에 두 데이터셋의 정확도와 시간이 표시된다. 비교표 36행과 시간 통계가 기존 기록에 일치하는지 자동으로 확인한다. [결과표 바로 보기](results/README.md) · [노트북으로 실행](notebooks/colab_quickstart.ipynb)
+This recomputes the comparison table from 1,325 images and checks all 36 rows, mean runtimes, timing ratios and confidence intervals against the archived results. The timings come from the original GPU measurements. Each run writes to a new directory in `results/runs/`.
 
-## 실행 명령
+To test whether disagreement predicts which images benefit from more views, run `python main.py adaptive`. This uses the four archived feature tables and does not fit a predictor.
 
-`python main.py`로 전체 목록을 보고, 각 명령 뒤에 `--help`를 붙여 옵션을 확인할 수 있다.
+## Commands
 
-| 목적 | 명령 | 필요한 자료 |
+Run `python main.py` for the command list or append `--help` to any command.
+
+| Command | What it does | Requirements |
 |---|---|---|
-| 최종 표 재집계 | `python main.py evaluate` | 포함된 점수와 시간 기록 |
-| 분할 중복·누락 및 파일 해시 확인 | `python main.py check` | 포함된 데이터 |
-| 공식 소스 복원 | `python main.py setup` | Git과 [동봉한 번들](third_party/README.md) |
-| 예측 맵에서 정답 대비 오차 재계산 | `python main.py rescore --archive ../marigold-v2-baseline --limit 2` | 원래 팀 저장소의 NPZ와 정답, 공식 평가 환경 |
-| 공식 베이스라인 추론 | `python main.py infer baseline --datasets nyuv2` | 공식 실행 환경, GPU, 가중치, NYUv2 |
+| `python main.py check` | Check split membership and file hashes | NumPy |
+| `python main.py evaluate` | Recompute accuracy and timing tables | NumPy |
+| `python main.py adaptive` | Measure correlations with two-view error and the gain from extra views | NumPy |
+| `python main.py setup` | Restore the [pinned official source](third_party/README.md) offline | Git |
+| `python main.py rescore --archive ../marigold-v2-baseline --limit 2` | Score two archived predictions per dataset across six methods | Official evaluation environment, original NPZ files and ground truth |
+| `python main.py infer baseline --datasets nyuv2` | Run the official full NYUv2 baseline | Official environment, GPU, model weights and dataset |
 
-마지막 두 명령은 [환경 준비와 재현 절차](docs/reproduction.md)를 먼저 따른다. 프로젝트에는 가중치, 원본 데이터셋, 대용량 예측 캐시를 포함하지 않았다. 과거 가속 실험에서 사용한 메모리 내 LoRA 병합은 재집계나 재채점에서 실행하지 않는다.
+See the [installation and data instructions](docs/reproduction.md) before using the last two commands. We exclude model weights, raw datasets and large prediction caches. The original accelerated runs used an in-memory LoRA merge. The CPU commands use recorded data and never modify model weights.
 
-## 결과는 어디에 있나
+## Where to look
 
-| 경로 | 내용 |
+| Directory | Contents |
 |---|---|
-| [results/reference/](results/reference/) | 최종 비교 기준으로 보관하는 [CSV](results/reference/summary.csv)와 [JSON](results/reference/eval_results.json) |
-| [results/studies/](results/studies/) | 이전 실험과 보조 분석 |
-| `results/runs/` | 새로 실행할 때마다 생성되는 개별 디렉터리 |
+| [methods/](methods/README.md) | Inference, alignment, evaluation, and analysis code |
+| [configs/](configs/) | [Inference settings](configs/experiment.json) and [table settings](configs/evaluation.json) |
+| [data/](data/README.md) | Image lists, per-image scores and timings |
+| [results/reference/](results/reference/) | [Reference CSV](results/reference/summary.csv), [summary JSON](results/reference/eval_results.json) and GPU run records |
+| [results/studies/](results/studies/) | Supporting experiments, including adaptive sampling |
+| [third_party/](third_party/README.md) | Marigold V2 Git bundle, license and attribution |
+| [manifests/](manifests/) | Source paths, SHA-256 hashes, split selection and checkpoint revisions |
 
-## 코드는 어디부터 읽나
+Run the CPU checks with `python -m unittest tests.test_submission -v` or open the [quick-start notebook](notebooks/colab_quickstart.ipynb). For the evaluation details, see the [protocol](docs/protocol.md).
 
-[실행 명령 연결](methods/commands.py) → [이미지별 점수 로딩과 시간 계산](methods/analysis/replay.py) → [정확도와 신뢰구간 계산](methods/analysis/summary.py)
+## Project history
 
-- [코드 안내](methods/README.md) · [원래 번호로 실험 50개 찾기](docs/experiments.md)
-- [데이터 분할과 단위](data/README.md) · [공식 평가 프로토콜](docs/protocol.md)
-- [집계 설정](configs/evaluation.json) · [추론 설정](configs/experiment.json) · [복사 전후 경로와 해시](manifests/source_map.json)
-
-CPU 검증은 `python -m unittest tests.test_submission -v`로 실행한다.
+The [research branch](https://github.com/huiwonjeong0116/momonga/tree/research) preserves the previous main branch. The [original adaptive sampling work](https://github.com/huiwonjeong0116/momonga/tree/sgahn/adaptive) is also available. The [experiment index](docs/experiments.md) maps the three contributors’ studies to their locations in this version.

@@ -44,13 +44,13 @@ def main():
         if str(i) in labels['notes']:
             notes.append(labels['notes'][str(i)])
         elif flags['flare'] == 'possible':
-            notes.append('조명 주변 강한 halo/bloom; 광학 플레어 여부 불확실')
+            notes.append('Strong halo or bloom around a light. Optical flare is uncertain.')
         if flags['backlight'] == 'clear':
-            notes.append('밝은 후방 광원/창문과 어두운 전경 또는 강한 입사광의 시각적 징후')
+            notes.append('Bright rear light or window with a dark foreground, or evidence of strong incident light')
         elif flags['backlight'] == 'possible':
-            notes.append('밝은 배경/광원과 전경의 대비; 광원 방향 또는 역광 강도 불확실')
+            notes.append('Bright background or light contrasts with the foreground. Direction or intensity is uncertain.')
         if not notes:
-            notes.append('검수에서 뚜렷한 대상 징후 미검출; 부재를 보증하지 않음')
+            notes.append('No clear signs in this review. Subtle artifacts may remain.')
         rows.append(dict(index=i, domain='indoor' if rgb.startswith('indoors/') else 'outdoor', split='dev100' if i in dev else 'rest671', rgb_path=rgb, rgb_sha256=sha(path), scene=Path(rgb).parts[1], scan=Path(rgb).parts[2], **flags, union='clear' if clear else 'possible_only' if possible else 'not_detected', review_level='original_1024' if i in labels['original_resolution_reviewed'] else 'enlarged_512' if i in reviewed else 'contact_sheet_253', notes='; '.join(notes)))
     csv_path = OUT / f'diode_lighting_review_{DATE}.csv'
     with csv_path.open('w', newline='') as f:
