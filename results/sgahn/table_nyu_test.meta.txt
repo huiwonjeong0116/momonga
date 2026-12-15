@@ -1,0 +1,7 @@
+ladder=nyu_test
+dataset=nyuv2
+split=test
+runs=['explore3_nyuv2_rest_20261205T174801.735135Z', 'explore9_nyuv2_test_20261211T144705.073972Z']
+views=['res768', 'res768_flip', 'res896', 'res896_flip', 'res896_c.s1', 'res896_c.s1.f']
+cost={'res768': 0.9482409525943909, 'res768_flip': 0.9459405424079035, 'res896': 1.1323357097525435, 'res896_flip': 1.1327808158915769, 'res896_c.s1': 0.9344392668584715, 'res896_c.s1.f': 0.9316345686128574}
+n=654
