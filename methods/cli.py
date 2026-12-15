@@ -25,9 +25,18 @@ def main():
     download.add_argument("--execute", action="store_true")
     models = sub.add_parser(
         "download-models",
-        help="Preview public checkpoint downloads. Pass --execute to download.",
+        help="Preview or verify the Qwen, Stage-1 and Stage-2 checkpoints.",
+        description="Preview the pinned model files and destinations without downloading.",
     )
-    models.add_argument("--execute", action="store_true")
+    mode = models.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--execute", action="store_true",
+        help="Download missing files and verify sizes and SHA-256 hashes",
+    )
+    mode.add_argument(
+        "--verify-only", action="store_true",
+        help="Verify existing files offline without downloading",
+    )
     descriptions = {
         "baseline": "Run the official baseline",
         "randomness": "Compare predictions across seeds and encoding modes",
@@ -82,7 +91,7 @@ def main():
     elif args.action == "download-models":
         from .download import download_models
 
-        download_models(args.execute)
+        download_models(args.execute, verify_only=args.verify_only)
     elif args.action == "index-assets":
         from .runtime import index_assets
 

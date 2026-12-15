@@ -36,6 +36,7 @@ def main():
     if (
         command in ("rescore", "infer")
         and args
+        and not (command == "infer" and args[0] == "download-models")
         and not {"-h", "--help"}.intersection(args)
     ):
         if not (UPSTREAM / ".git").exists():

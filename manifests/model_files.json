@@ -4,14 +4,14 @@
     "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e",
     "path": "model_index.json",
     "bytes": 516,
-    "sha256": null
+    "sha256": "5ba11ceee68457ad6a48b899b8c9493e347f4685e11e5eeca952a13f16549e35"
   },
   {
     "repo_id": "Qwen/Qwen-Image-Edit-2509",
     "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e",
     "path": "transformer/config.json",
     "bytes": 339,
-    "sha256": null
+    "sha256": "247c94f9b923a7d6b6035ca76d27b556bd0efd1a8c7672f31f037644fcce340e"
   },
   {
     "repo_id": "Qwen/Qwen-Image-Edit-2509",
@@ -53,14 +53,14 @@
     "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e",
     "path": "transformer/diffusion_pytorch_model.safetensors.index.json",
     "bytes": 198887,
-    "sha256": null
+    "sha256": "034f003b74493730e1c595b2e23232e99d9e28bcef3b4c10c56d1b53eee4b435"
   },
   {
     "repo_id": "Qwen/Qwen-Image-Edit-2509",
     "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e",
     "path": "vae/config.json",
     "bytes": 730,
-    "sha256": null
+    "sha256": "c448160dba5ce79c965cb075ee02e18d1c42eb6424f787e5869790d577b56a65"
   },
   {
     "repo_id": "Qwen/Qwen-Image-Edit-2509",
@@ -68,6 +68,13 @@
     "path": "vae/diffusion_pytorch_model.safetensors",
     "bytes": 253806966,
     "sha256": "0c8bc8b758c649abef9ea407b95408389a3b2f610d0d10fcb054fe171d0a8344"
+  },
+  {
+    "repo_id": "huawei-bayerlab/marigold-v2-0",
+    "revision": "cdf9810fb690886391a63aec012b5f501064fb0d",
+    "path": "depth/Log-stage1/trainables.safetensors",
+    "bytes": 1707305280,
+    "sha256": "f81ed1427ded526b393d7953ca8da43645499746240c2c96bd4178dd5c67881b"
   },
   {
     "repo_id": "huawei-bayerlab/marigold-v2-0",

@@ -11,12 +11,11 @@ decoder, computed in fp32; T = 0 is Stage 1, T = 100 is Stage 2 = the official m
 T = 0 and T = 100 copy the stored tensors exactly; resL_wi100 equals resL bit for bit.
 
 Usage: python -m methods.inference.variants.explore8 --dataset nyuv2 --split train --n 100 --conditions res768,res768_wi0,res768_wf0
-Stage-1 file: cache/mskim/checkpoints/depth/Log-stage1/trainables.safetensors
+Use python main.py infer download-models --execute to obtain both checkpoints.
 """
 
 from __future__ import annotations
 
-from methods.common import ROOT as PROJECT_ROOT
 import contextlib
 import os
 
@@ -24,10 +23,10 @@ import methods.common
 from methods.inference.augmentation import explore2
 from methods.inference.variants.explore7 import Explorer7
 
-BASE = str(PROJECT_ROOT)
-STAGE1 = f"{BASE}/cache/mskim/checkpoints/depth/Log-stage1/trainables.safetensors"
-STAGE2 = f"{BASE}/assets/checkpoints/Marigold-V2/depth/Log-stage2/trainables.safetensors"
-VAE_ORIG = f"{BASE}/assets/checkpoints/Qwen-Image-Edit-2509/vae/diffusion_pytorch_model.safetensors"
+CHECKPOINTS = methods.common.assets_dir() / "checkpoints"
+STAGE1 = str(CHECKPOINTS / "Marigold-V2/depth/Log-stage1/trainables.safetensors")
+STAGE2 = str(CHECKPOINTS / "Marigold-V2/depth/Log-stage2/trainables.safetensors")
+VAE_ORIG = str(CHECKPOINTS / "Qwen-Image-Edit-2509/vae/diffusion_pytorch_model.safetensors")
 
 
 class Explorer8(Explorer7):

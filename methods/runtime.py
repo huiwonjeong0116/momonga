@@ -62,6 +62,14 @@ def asset_paths():
     for suffix in ("prompt_embeds.pt", "prompt_mask.pt"):
         if not (roots[3] / f"{prefix}_{suffix}").is_file():
             raise FileNotFoundError(roots[3] / f"{prefix}_{suffix}")
+    # The original Stage-2 baseline also works without the pair checkpoint.
+    for extra in (
+        "Marigold-V2/depth/Log-stage1/trainables.safetensors",
+        "Qwen-Image-Edit-2509/model_index.json",
+    ):
+        path = assets_dir() / "checkpoints" / extra
+        if path.is_file():
+            files.append(path)
     return files
 
 

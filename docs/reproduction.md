@@ -39,6 +39,42 @@ CUDA_VISIBLE_DEVICES="" python -m unittest discover -s tests -v
 
 The setup command uses Git to restore the [pinned code](../third_party/README.md) from a local bundle. It checks the commit and tracked files if a checkout already exists. Python packages and weights are separate.
 
+### Pretrained weights
+
+New inference requires the public Qwen transformer and VAE, the Marigold V2 checkpoints and their prompt embeddings. The [source manifest](../manifests/model_sources.json) pins both Hugging Face revisions. The [file manifest](../manifests/model_files.json) lists the exact paths, byte counts and SHA-256 hashes. The project uses the released depth parameters without further training.
+
+The full set occupies 45.64 GB before datasets, caches and temporary download space. The GPU requirements include `huggingface_hub==1.8.0`. To download separately, install just that package. The preview and offline verification use the Python standard library.
+
+```bash
+python main.py infer download-models
+python main.py infer download-models --execute
+```
+
+The default layout under the project root is
+
+```text
+assets/checkpoints/
+├── Qwen-Image-Edit-2509/
+│   ├── model_index.json
+│   ├── transformer/
+│   └── vae/
+└── Marigold-V2/
+    ├── depth/
+    │   ├── Log-stage1/trainables.safetensors
+    │   └── Log-stage2/trainables.safetensors
+    └── qwen_text_embeddings/
+```
+
+Set `DEPTH_ASSETS_DIR` to the parent of `checkpoints/` before running any commands to use another location. Stage-2 is used for the baseline and first prediction. The [second-pass loader](../methods/inference/variants/explore8.py) uses Stage-1 and the original Qwen VAE. If you already have Stage-1 in the original research cache, you can link that file to the Stage-1 path above before running the downloader.
+
+The downloader requests only missing files, without a login token. It stops on restricted access or a size or SHA-256 mismatch. Inspect any mismatched file and move it aside before retrying. To verify all files again without a network connection, run
+
+```bash
+python main.py infer download-models --verify-only
+```
+
+Weights are unnecessary for CPU evaluation, adaptive correlations and rescoring previously saved predictions. Rescoring still requires the external predictions and ground truth described below.
+
 ## 3. Rescore archived predictions on CPU
 
 Use the original project directory containing `results/runs/` as the archive. This example scores two images per dataset when the archive is a sibling directory.
@@ -53,7 +89,7 @@ CUDA_VISIBLE_DEVICES="" python main.py rescore --archive ../marigold-v2-baseline
 
 ## 4. Run the official baseline and variability study
 
-Review the [data access notes](dataset_access.md) and [protocol](protocol.md). The default paths are `assets/checkpoints/` for weights and `assets/datasets/marigold_depth_eval/` for data. You can override the assets directory with `DEPTH_ASSETS_DIR` and the data root with `MARIGOLD_DEPTH_EVAL_DATASET_ROOT`.
+Review the [data access notes](dataset_access.md) and [protocol](protocol.md). Prepare the [pretrained weights](#pretrained-weights) first. The default paths are `assets/checkpoints/` for weights and `assets/datasets/marigold_depth_eval/` for data. You can override the assets directory with `DEPTH_ASSETS_DIR` and the data root with `MARIGOLD_DEPTH_EVAL_DATASET_ROOT`.
 
 ```bash
 python main.py infer doctor
